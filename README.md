@@ -67,15 +67,13 @@ COHERE_API_KEY=your-cohere-api-key
 
 Without a Cohere key, the application uses ChromaDB's vector-search ordering.
 
-### Run with Docker
+### Run locally with Docker
 
-To test the application exactly as it will be deployed (using the pre-built Docker Hub image):
+Build the application from source and start it with ChromaDB:
 
 ```bash
-docker compose -f docker-compose.prod.yml up -d
+docker compose -f docker-compose.dev.yml up --build
 ```
-
-*(Note: For local development and hot-reloading from source, use `docker compose -f docker-compose.dev.yml up --build` instead).*
 
 Open:
 
@@ -89,6 +87,18 @@ A fresh deployment starts without an active index. You can upload a document thr
 ```bash
 curl -X POST http://localhost:8000/api/v1/knowledge-base/default
 ```
+
+### Deploy the prebuilt image
+
+`docker-compose.prod.yml` runs the prebuilt Docker Hub image behind Nginx.
+Its Nginx config expects Let's Encrypt certificates for the configured hostname.
+Configure the hostname and certificates before starting the production stack:
+
+```bash
+docker compose -f docker-compose.prod.yml up -d
+```
+
+Use the configured HTTPS hostname to access the application.
 
 ### Run locally with `uv`
 
